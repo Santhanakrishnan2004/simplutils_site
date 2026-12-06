@@ -1,69 +1,148 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Toolbox } from "@/components/toolbox";
+
+const pypiUrl = "https://pypi.org/project/simplutils/";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <header className="site-header">
+        <Link className="brand" href="/" aria-label="simplutils home">
+          <span className="brand-mark" aria-hidden="true">s</span>
+          <span>simpl<span className="brand-accent">utils</span></span>
+          <span className="brand-version">.dev</span>
+        </Link>
+        <nav className="site-nav" aria-label="Main navigation">
+          <a href="#utilities">Utilities</a>
+          <a href="#playground">Playground</a>
+          <a href="#install">Install</a>
+        </nav>
+        <a className="header-link" href={pypiUrl} target="_blank" rel="noreferrer">
+          View on PyPI <span aria-hidden="true">↗</span>
+        </a>
+      </header>
+
+      <main>
+        <section className="hero">
+          <div className="hero-copy">
+            <p className="eyebrow"><span className="eyebrow-dot" /> THE FRIENDLY DEVELOPER TOOLBOX</p>
+            <h1>Small utilities.<br />Less <span>busywork.</span></h1>
+            <p className="hero-description">
+              Everyday Python helpers for the jobs that keep interrupting your
+              flow. Use them from your terminal, a script, or the interactive
+              menu.
+            </p>
+            <div className="hero-actions">
+              <a className="button button-dark" href="#utilities">
+                Explore the utilities <span aria-hidden="true">↓</span>
+              </a>
+              <a className="button button-light" href={pypiUrl} target="_blank" rel="noreferrer">
+                Get it on PyPI <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div className="hero-meta">
+              <span><b>53</b> utilities</span>
+              <span className="meta-divider" />
+              <span><b>16</b> groups</span>
+              <span className="meta-divider" />
+              <span>Python 3.9+</span>
+            </div>
+          </div>
+
+          <div className="hero-art" aria-label="A preview of the simplutils command line">
+            <div className="art-glow" aria-hidden="true" />
+            <div className="terminal-card">
+              <div className="terminal-top">
+                <div className="terminal-dots" aria-hidden="true"><i /><i /><i /></div>
+                <span>simplutils — quick start</span>
+                <span className="terminal-live">READY</span>
+              </div>
+              <div className="terminal-content">
+                <p><span className="terminal-prompt">$</span> pip install simplutils</p>
+                <p className="terminal-comment"># then, turn busywork into one command</p>
+                <p><span className="terminal-prompt">$</span> simplutils slugify &quot;Héllo, World!&quot;</p>
+                <p className="terminal-output">hello-world</p>
+                <div className="terminal-rule" />
+                <p><span className="terminal-prompt">$</span> simplutils list</p>
+                <div className="terminal-pills">
+                  <span>encode</span><span>convert</span><span>protect</span><span>and more</span>
+                </div>
+              </div>
+            </div>
+            <div className="floating-badge badge-one"><span>✳</span> OFFLINE-FIRST</div>
+            <div className="floating-badge badge-two"><span>53</span> LITTLE HELPERS</div>
+            <span className="art-orbit orbit-one" aria-hidden="true" />
+            <span className="art-orbit orbit-two" aria-hidden="true" />
+          </div>
+        </section>
+
+        <section className="value-strip" aria-label="Package features">
+          <div><span className="value-icon">01</span><p><strong>One install</strong><small>One friendly toolbox</small></p></div>
+          <div><span className="value-icon">02</span><p><strong>Four ways to use</strong><small>Python · CLI · menu · local UI</small></p></div>
+          <div><span className="value-icon">03</span><p><strong>Privacy-minded</strong><small>Most tools run offline</small></p></div>
+          <div><span className="value-icon">04</span><p><strong>Extras when needed</strong><small>Install only what you use</small></p></div>
+        </section>
+
+        <section className="local-ui-callout" aria-labelledby="local-ui-heading">
+          <div className="local-ui-copy">
+            <p className="eyebrow"><span className="eyebrow-dot" /> ALSO INCLUDED IN THE PYTHON PACKAGE</p>
+            <h2 id="local-ui-heading">Want the basic UI on your own machine?</h2>
+            <p>
+              simplutils includes a local web interface with a searchable tool
+              list, inputs, options, and downloadable file results. It runs on
+              your computer—not as a Python server on this Vercel site.
+            </p>
+            <span className="local-ui-address">Opens at http://localhost:8080</span>
+          </div>
+          <div className="local-ui-commands">
+            <div>
+              <span>01</span>
+              <code>pip install &quot;simplutils[ui]&quot;</code>
+            </div>
+            <div>
+              <span>02</span>
+              <code>simplutils ui</code>
+            </div>
+            <p>Optional: <code>simplutils ui --port 9000</code></p>
+          </div>
+        </section>
+
+        <Toolbox />
+
+        <section className="install-section" id="install">
+          <div className="install-copy">
+            <p className="eyebrow"><span className="eyebrow-dot" /> START IN A MINUTE</p>
+            <h2>Make the next tiny task easier.</h2>
+            <p>
+              Install the core package for everyday text and data tools. Add
+              optional extras only when you need files, images, PDFs, QR codes,
+              or the local web UI.
+            </p>
+            <a className="button button-light" href={pypiUrl} target="_blank" rel="noreferrer">
+              Read the full guide on PyPI <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div className="install-terminal">
+            <span className="install-label">YOUR TERMINAL</span>
+            <code><span>$</span> python -m pip install simplutils</code>
+            <code><span>$</span> simplutils list</code>
+            <code><span>$</span> simplutils b64-encode &quot;hello world&quot;</code>
+            <p><span className="terminal-prompt">↳</span> aGVsbG8gd29ybGQ=</p>
+          </div>
+        </section>
       </main>
-    </div>
+
+      <footer className="site-footer">
+        <Link className="brand" href="/" aria-label="simplutils home">
+          <span className="brand-mark" aria-hidden="true">s</span>
+          <span>simpl<span className="brand-accent">utils</span></span>
+        </Link>
+        <p>Made to make repetitive work a little less repetitive.</p>
+        <div>
+          <a href={pypiUrl} target="_blank" rel="noreferrer">PyPI ↗</a>
+          <a href="https://github.com/Santhanakrishnan2004/simpl_utils" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+      </footer>
+    </>
   );
 }
